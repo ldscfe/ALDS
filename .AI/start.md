@@ -248,6 +248,8 @@ After changes executed, by default only **necessary minimal verification and com
 > - **Centralized test**: only user-triggered on demand (e.g., "centralized test" instruction); AI runs available test suites covering all `unverified` rows (including core-path browser automation verification for unverified frontend micro tasks), results backfilled per row, failed rows set `failed` and enter fix flow.
 > - AI must not proactively remind or urge verification — the user decides when to verify.
 
+When the user explicitly says "test", the completion standard is compile pass plus **targeted tests** against only the changed code (temporary test code, not retained after commit); full/regression scope follows the regression level menu in `alds_standards.md` §21.3, selected by the user.
+
 1. AI defaults to running tests per work order verification method / verification matrix; frontend changes must include browser automation visual testing (`alds_standards.md` §21.2)
 2. Execute required reviews or audits per workflow
 3. If task brief or work order declares verification matrix, fill results, evidence, uncovered risks per `.AI/process/validation/validation_matrix.md`

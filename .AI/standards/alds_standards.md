@@ -69,6 +69,7 @@ ALDS methodology summarizes to:
 | Task Path | Task path, answers "is this task micro (no control document, pre-development summary approved then execute, ledger line only), simple (single work order), or engineering (task brief + work order)" |
 | Pre-development Summary | Summary presented to the user before development: cause explanation (BUG only), summary, handling proposal (see `start.md` §3.1) |
 | Minimal Verification | After development, only necessary minimal verification and compile pass by default; centralized verification only on user instruction |
+| Targeted Test | When user says "test": compile pass plus tests aimed only at the changed code (temporary test code, not retained after commit); full suites only on explicit user request (§21.3) |
 | Categorized Merge | When the user requests a merge, local unpushed commits are squash-merged by category (see §23.1) |
 
 ALDS prohibits AI free play; requires AI to execute within confirmed facts, approved processes, and verifiable boundaries.
@@ -577,6 +578,20 @@ Requirements:
 - Verification evidence should be reproducible test scripts or commands
 - Visual regression testing (screenshot comparison) may supplement, but must not substitute functional interaction verification
 - Project should declare frontend verification rules in `.AI/project/guards/`; rule template in `.AI/templates/frontend_verification_guard.md`
+
+### 21.3 Targeted Test & Regression Level Menu
+
+Prevent over-testing: after a small functional change, must not run the entire test suite wholesale.
+
+- When user says "test", completion standard is exactly two items:
+  1. Compile passes (language-matching compile/syntax check, e.g., `cargo check`, `node --check`).
+  2. Targeted test: write and run tests only against the changed code; such test code is temporary and, with user consent, is not retained after the change is committed (deleted).
+- Full test runs only on explicit user request. When user raises full testing (or scope is ambiguous), AI presents the regression level menu ordered low to high with brief descriptions, and the user selects:
+  1. Selective regression — only modules/paths directly related to this change
+  2. Priority regression — core features and high-risk paths
+  3. Smoke regression — quick main-path verification of key features
+  4. Automated regression — run the full automated test suite
+  5. Full test — entire scope (automated plus manual supplements)
 
 ## 22. Isolation Verification & Integration Principles
 
