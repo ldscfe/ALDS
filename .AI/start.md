@@ -294,7 +294,9 @@ Workflow fallbacks still per `.AI/standards/workflow_engine.md` §fallback contr
 
 ## 12. Instruction Ledger
 
-After processing a **substantive instruction**, append one line to `reports/session_log.md`, recording user input, AI response summary, and metadata. Column definitions, metadata collection commands, and write rules in `.AI/templates/session_log_template.md`.
+**Scope**: Applies only to project instance tasks (`.AI/project/project.yaml` instance fact source status `initialized`). The `reports/` directory belongs to a project instance's working artifact area; ALDS standard-package self-maintenance tasks (fact source `absent`) do not record this ledger and do not write any files under `reports/`.
+
+After processing a **substantive instruction** (project instance tasks only), append one line to `reports/session_log.md`, recording user input, AI response summary, and metadata. Column definitions, metadata collection commands, and write rules in `.AI/templates/session_log_template.md`.
 
 | Column | Content |
 | :--- | :--- |

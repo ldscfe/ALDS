@@ -10,6 +10,7 @@ updated: 2026-08-13
 
 Records each **substantive user instruction** + **AI response summary** + **rich metadata** as traceable human-AI interaction ledger. Spec in `.AI/start.md` §12.
 
+- **Project instances only**: This ledger and the `reports/` directory apply only to project instance tasks (instance fact source `initialized`); ALDS standard-package self-maintenance tasks (fact source `absent`) are not recorded and do not write to `reports/`.
 - **Trigger**: Only substantive instructions (inputs driving actual work). Pure confirmations/clarifications/greetings ("OK", "continue", etc. no new work semantics) not recorded separately; if confirmation accompanies substantive action, still record.
 - **Write**: After processing a substantive instruction, append one row at **first row below header** in `reports/session_log.md` (newest on top).
 - **No Auto-Commit**: Only append to disk, file becomes dirty, **no** auto `git commit`; commit timing user's decision.
